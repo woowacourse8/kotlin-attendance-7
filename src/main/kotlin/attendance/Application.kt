@@ -1,5 +1,7 @@
 package attendance
 
+import attendance.repository.AttendancesRepository
+
 fun main() {
-    // TODO: 프로그램 구현
+    println(AttendancesRepository().findAll())
 }
