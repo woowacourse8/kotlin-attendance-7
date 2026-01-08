@@ -2,7 +2,6 @@ package attendance.repository
 
 import attendance.Util
 import attendance.model.AttendanceRecord
-import attendance.model.StudentRecord
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -11,7 +10,7 @@ class AttendancesRepository {
 
     fun findAll() = attendances
 
-    private fun loadAttendances(): List<StudentRecord> {
+    private fun loadAttendances(): List<AttendanceRecord> {
         val lines = Util.loadResourceFile("attendances.csv")
         return lines.map { line ->
             val data = line.split(",")
@@ -19,7 +18,7 @@ class AttendancesRepository {
             val dateTime = data[1].split(" ")
             val date = LocalDate.parse(dateTime[0])
             val time = LocalTime.parse(dateTime[1])
-            StudentRecord(name, AttendanceRecord(date, null, time, null))
+            AttendanceRecord(name, date, null, time, null)
         }
     }
 }

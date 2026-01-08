@@ -31,7 +31,6 @@ enum class AttendanceType(val label: String) {
 
         const val EDUCATION_LATE = "10:05"
         const val EDUCATION_ABSENCE = "10:30"
-        const val MONDAY_START = "13:00"
         const val MONDAY_LATE = "13:05"
         const val MONDAY_ABSENCE = "13:30"
     }
